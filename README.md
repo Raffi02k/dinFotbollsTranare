@@ -30,17 +30,21 @@ dinfotboll/
 │       ├── context/
 │       │   └── LanguageContext.tsx
 │       ├── i18n/
-│       │   └── translations.ts    # Tvåspråkigt innehåll (SV / EN)
+│       │   ├── translations.ts    # Tvåspråkigt innehåll startsida & layout (SV / EN)
+│       │   └── pagesTranslations.ts # Tvåspråkigt innehåll för alla undersidor
 │       ├── pages/
 │       │   ├── HomePage.tsx
-│       │   ├── SubpagePlaceholder.tsx
+│       │   ├── DevelopmentPage.tsx
+│       │   ├── ScoutingPage.tsx
+│       │   ├── EducationPage.tsx
+│       │   ├── AboutPage.tsx
+│       │   ├── ContactPage.tsx
 │       │   └── NotFoundPage.tsx
 │       └── styles/
 │           └── global.css         # DFT Black, Gold, Silver, Light Grey & Graphite
 ├── docs/
 │   ├── PROJEKTPLAN.md             # Agentguide, nuläge, Fas 1B-spec & 2027-roadmap
 │   └── MAIL_FORMULAR.MD           # E-post- & formulärarkitektur (Resend + Web3Forms)
-├── public/                        # Råfiler och inspirationsmaterial
 └── vercel.json                    # Vercel build- & rewrite-konfiguration
 ```
 

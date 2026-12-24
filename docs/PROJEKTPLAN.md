@@ -53,7 +53,7 @@ Projektet följer samma techstack och mappstruktur som `futsalboys/frontend` och
   6. **Konverteringsblock (`ContactBanner.tsx`) & `Footer.tsx`:** Direktväg till förfrågan, WhatsApp, telefon och mejl.
 - **Låsta routes i `frontend/src/App.tsx`:**
   - `/`, `/development`, `/scouting`, `/education`, `/about`, `/contact`, `/404`.
-  - Undersidorna använder just nu `SubpagePlaceholder.tsx` tills startsidan har godkänts av användaren.
+  - Samtliga undersidor (`/development`, `/scouting`, `/education`, `/about`, `/contact`) är nu uppbyggda med full `SV | EN`-stöd i samma mörk/ljusa designstil.
 - **Bilder:**
   - Verifierade Unsplash-fotbollsfoton ligger centralt i `frontend/src/content/siteContent.ts` för att enkelt kunna bytas till lokala filer i `/public/images/`.
   - Kundens uppladdade originalfiler finns sparade i `frontend/public/images/originals/`.
@@ -62,9 +62,7 @@ Projektet följer samma techstack och mappstruktur som `futsalboys/frontend` och
 
 ---
 
-## 3. Nästa steg – Vad som byggs nu (Fas 1B: De 5 undersidorna)
-
-Så snart startsidan godkänts ska `SubpagePlaceholder.tsx` ersättas av fem dedikerade sidor i samma rena, kontrastrika designstil (varvat mörkt & ljust):
+## 3. Implementerade undersidor (Fas 1B: Klart)
 
 1. **`/development` – Player Development & Performance**
    - Tjänster för spelare och föräldrar: Individuell fotbollsträning (PT), Duo Training, Small Group, paketupplägg (5, 10 eller 20 pass), DFT Next Level, DFT Academy PRO, målvaktsträning, positionsspecifik elitträning och Individuella utvecklingsplaner (IUP).
