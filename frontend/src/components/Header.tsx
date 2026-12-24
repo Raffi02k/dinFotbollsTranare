@@ -107,7 +107,13 @@ export const Header: React.FC = () => {
 
           {/* Language Switcher & Single Pill CTA */}
           <div className="header__actions">
-            <div className="lang-switch" role="group" aria-label="Language switcher">
+            <div
+              className="lang-switch"
+              data-locale={locale}
+              role="group"
+              aria-label="Language switcher"
+            >
+              <span className="lang-switch__slider" aria-hidden="true" />
               <button
                 type="button"
                 className={`lang-switch__btn ${locale === 'sv' ? 'is-active' : ''}`}
@@ -116,9 +122,6 @@ export const Header: React.FC = () => {
               >
                 <FlipText label="SV" />
               </button>
-              <span className="lang-switch__sep" aria-hidden="true">
-                |
-              </span>
               <button
                 type="button"
                 className={`lang-switch__btn ${locale === 'en' ? 'is-active' : ''}`}
@@ -172,7 +175,13 @@ export const Header: React.FC = () => {
         </div>
 
         <div className="mobile-nav__footer">
-          <div className="lang-switch lang-switch--mobile" role="group" aria-label="Language switcher">
+          <div
+            className="lang-switch lang-switch--mobile"
+            data-locale={locale}
+            role="group"
+            aria-label="Language switcher"
+          >
+            <span className="lang-switch__slider" aria-hidden="true" />
             <button
               type="button"
               className={`lang-switch__btn ${locale === 'sv' ? 'is-active' : ''}`}
@@ -180,7 +189,6 @@ export const Header: React.FC = () => {
             >
               Svenska (SV)
             </button>
-            <span className="lang-switch__sep">|</span>
             <button
               type="button"
               className={`lang-switch__btn ${locale === 'en' ? 'is-active' : ''}`}
