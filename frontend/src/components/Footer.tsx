@@ -22,8 +22,13 @@ export const Footer: React.FC = () => {
               className="footer-gold__brand"
               aria-label={t.nav.homeAria}
             >
-              <span className="header__mark" aria-hidden="true">
-                DFT
+              <span className="footer-gold__logo-badge" aria-hidden="true">
+                <img
+                  src={siteConfig.brandLogo}
+                  alt="DFT Logo"
+                  className="footer-gold__logo-img"
+                  loading="eager"
+                />
               </span>
               <div className="footer-gold__brand-meta">
                 <FlipText

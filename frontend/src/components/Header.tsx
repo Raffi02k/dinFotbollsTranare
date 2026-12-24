@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import { siteConfig } from '../content/siteContent';
 import { useLanguage } from '../context/LanguageContext';
 import { FlipText } from './FlipText';
 
@@ -77,11 +78,14 @@ export const Header: React.FC = () => {
         }`}
       >
         <div className="container header__inner">
-          {/* Brand Mark with Editorial Flip Hover */}
+          {/* Official DFT Crest Logo with Editorial Flip Hover */}
           <Link to="/" className="header__brand" aria-label={t.nav.homeAria}>
-            <span className="header__mark" aria-hidden="true">
-              DFT
-            </span>
+            <img
+              src={siteConfig.brandLogo}
+              alt=""
+              className="header__logo-img"
+              aria-hidden="true"
+            />
             <FlipText label="DIN FOTBOLLSTRÄNARE" className="header__brand-title" />
           </Link>
 

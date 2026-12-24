@@ -21,6 +21,7 @@ export interface TeamMember {
 export interface SiteConfig {
   brandShort: string;
   brandName: string;
+  brandLogo: string;
   tagline: string;
   mantra: string;
   tikitakaMotto: string;
@@ -75,6 +76,7 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   brandShort: 'DFT',
   brandName: 'Din Fotbollstränare',
+  brandLogo: '/images/originals/dftllogo.png',
   tagline: 'Developing People. Developing Players. Creating Opportunities.',
   mantra: 'DREAM • REPEAT • ACHIEVE',
   tikitakaMotto: 'One Day Better – First as a human being, then as a player',
