@@ -51,8 +51,10 @@ export interface SiteConfig {
     pillarScouting: string;
     // Swap to '/images/pillar-education.jpg'
     pillarEducation: string;
-    // Swap to '/images/team-christer.jpg' (uploaded original at /images/originals/christer_anderssonbild.jpeg)
+    // Swap to '/images/team-christer.jpg' when final portrait arrives
     teamChrister: string;
+    // Contact page hero background
+    contactHero: string;
     // Swap to '/images/team-jessica.jpg'
     teamJessica: string;
     // Swap to '/images/team-jorgen.jpg'
@@ -113,8 +115,9 @@ export const siteConfig: SiteConfig = {
       'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1200&q=85',
     pillarEducation:
       'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1200&q=85',
-    teamChrister:
-      'https://images.unsplash.com/photo-1607417308151-cd5c149775b0?auto=format&fit=crop&w=900&q=85',
+    teamChrister: '/images/originals/christer_anderssonbild.jpeg',
+    contactHero:
+      'https://images.unsplash.com/photo-1607417308151-cd5c149775b0?auto=format&fit=crop&w=1600&q=85',
     teamJessica:
       'https://images.unsplash.com/photo-1527950510183-9112f2b9c5e5?auto=format&fit=crop&w=900&q=85',
     teamJorgen:
@@ -141,8 +144,7 @@ export const siteConfig: SiteConfig = {
         'IPSO Certified International Scout',
         'SvFF Licensed Coach & Coerver Coach',
       ],
-      image:
-        'https://images.unsplash.com/photo-1607417308151-cd5c149775b0?auto=format&fit=crop&w=900&q=85',
+      image: '/images/originals/christer_anderssonbild.jpeg',
     },
     {
       id: 'jessica-julin',

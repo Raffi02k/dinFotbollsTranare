@@ -1973,7 +1973,7 @@ button {
 .founder-split__media {
   border-radius: 18px;
   overflow: hidden;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 1 / 1;
   background-color: var(--dft-graphite);
 }
 

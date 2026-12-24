@@ -126,7 +126,7 @@ export const ContactPage: React.FC = () => {
         eyebrow={content.hero.eyebrow}
         title={content.hero.title}
         subtitle={content.hero.subtitle}
-        image={siteConfig.images.teamChrister}
+        image={siteConfig.images.contactHero}
         imageAlt={content.hero.title}
       />
 
