@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Check, CheckCircle2, ChevronDown, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { SubpageHero } from '../components/SubpageHero';
 import { useLanguage } from '../context/LanguageContext';
@@ -36,6 +36,27 @@ export const ContactPage: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, []);
 
   useEffect(() => {
     if (initialRoleParam && validRoles.includes(initialRoleParam)) {
@@ -130,7 +151,7 @@ export const ContactPage: React.FC = () => {
         imageAlt={content.hero.title}
       />
 
-      <section className="section-light">
+      <section className="band-light">
         <div className="container">
           <div className="contact-layout">
             {/* Left: Audience-Tailored Inquiry Form */}
@@ -152,7 +173,7 @@ export const ContactPage: React.FC = () => {
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn contact-btn-outline"
+                      className="btn btn--outline-light"
                     >
                       <MessageCircle size={16} />
                       <span>{content.form.openWhatsappBtn}</span>
@@ -178,7 +199,10 @@ export const ContactPage: React.FC = () => {
                           key={r.id}
                           type="button"
                           className={`contact-role-pill ${role === r.id ? 'is-active' : ''}`}
-                          onClick={() => setRole(r.id)}
+                          onClick={() => {
+                            setRole(r.id);
+                            setDropdownOpen(false);
+                          }}
                         >
                           {r.label}
                         </button>
@@ -187,22 +211,57 @@ export const ContactPage: React.FC = () => {
                     <p className="contact-role-hint">{activeRoleObj.hint}</p>
                   </div>
 
-                  {/* Step 2: Interest selection */}
-                  <div className="contact-field">
-                    <label htmlFor="dft-interest" className="contact-label">
+                  {/* Step 2: Custom Editorial Interest Selector */}
+                  <div className="contact-field" ref={dropdownRef}>
+                    <label id="dft-interest-label" className="contact-label">
                       {content.form.interestLabel}
                     </label>
-                    <select
-                      id="dft-interest"
-                      value={interest}
-                      onChange={(e) => setInterest(e.target.value)}
-                    >
-                      {activeRoleObj.interests.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="contact-select">
+                      <button
+                        type="button"
+                        id="dft-interest"
+                        aria-labelledby="dft-interest-label"
+                        aria-haspopup="listbox"
+                        aria-expanded={dropdownOpen}
+                        className={`contact-select__trigger ${dropdownOpen ? 'is-open' : ''}`}
+                        onClick={() => setDropdownOpen((prev) => !prev)}
+                      >
+                        <span>{interest}</span>
+                        <ChevronDown
+                          size={16}
+                          className={`contact-select__chevron ${dropdownOpen ? 'is-rotated' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </button>
+
+                      {dropdownOpen && (
+                        <div
+                          className="contact-select__menu"
+                          role="listbox"
+                          aria-labelledby="dft-interest-label"
+                        >
+                          {activeRoleObj.interests.map((opt) => {
+                            const isSelected = interest === opt;
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                className={`contact-select__option ${isSelected ? 'is-selected' : ''}`}
+                                onClick={() => {
+                                  setInterest(opt);
+                                  setDropdownOpen(false);
+                                }}
+                              >
+                                <span>{opt}</span>
+                                {isSelected && <Check size={15} aria-hidden="true" />}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div className="contact-row-2">

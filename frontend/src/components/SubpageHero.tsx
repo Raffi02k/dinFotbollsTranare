@@ -27,10 +27,11 @@ export const SubpageHero: React.FC<SubpageHeroProps> = ({
         <img src={image} alt={imageAlt} className="subhero__img" loading="eager" />
       </div>
       <div className="subhero__scrim" aria-hidden="true" />
+      <div className="grain-overlay" aria-hidden="true" />
 
       <div className="container subhero__container">
-        <div className="subhero__content">
-          <span className="eyebrow-dark">{eyebrow}</span>
+        <div>
+          <span className="eyebrow-mono eyebrow-mono--dark">{eyebrow}</span>
           <h1 className="subhero__title">{title}</h1>
           <p className="subhero__subtitle">{subtitle}</p>
 

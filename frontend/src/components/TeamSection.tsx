@@ -3,49 +3,65 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../content/siteContent';
 import { useLanguage } from '../context/LanguageContext';
+import { FlipText } from './FlipText';
+import { FounderSpread } from './FounderSpread';
 
 export const TeamSection: React.FC = () => {
   const { locale, t } = useLanguage();
+  const specialists = siteConfig.team.slice(1);
 
   return (
-    <section className="section-tinted" id="team">
+    <section className="band-light" id="team">
       <div className="container">
         <div className="editorial-header">
           <div>
-            <span className="eyebrow-light">{t.team.eyebrow}</span>
-            <h2 className="heading-light">{t.team.title}</h2>
+            <span className="eyebrow-mono eyebrow-mono--light">{t.team.eyebrow}</span>
+            <h2 className="display-h2">{t.team.title}</h2>
           </div>
-          <div className="team-header-right">
+          <div>
             <p className="subtext-light">{t.team.subtitle}</p>
-            <Link to="/about" className="editorial-inline-link">
-              <span>{t.team.cta}</span>
-              <ArrowRight size={15} />
-            </Link>
+            <div style={{ marginTop: '14px' }}>
+              <Link to="/about" className="role-link-text">
+                <FlipText label={t.team.cta} />
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="team-grid">
-          {siteConfig.team.map((member) => {
+        {/* Founder Feature Spread */}
+        <FounderSpread headingLevel="h3" />
+
+        {/* International Specialists Duo */}
+        <div className="team-duo-grid">
+          {specialists.map((member, idx) => {
             const role = locale === 'sv' ? member.roleSv : member.roleEn;
             const summary = locale === 'sv' ? member.summarySv : member.summaryEn;
             const creds = locale === 'sv' ? member.credentialsSv : member.credentialsEn;
 
             return (
-              <article key={member.id} className="team-card">
-                <div className="team-card__media">
+              <article key={member.id} className="team-duo-item">
+                <div className="team-duo-item__media">
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="team-card__img"
+                    className="team-duo-item__img"
                     loading="lazy"
                   />
                 </div>
-                <div className="team-card__body">
-                  <span className="team-card__role">{role}</span>
-                  <h3 className="team-card__name">{member.name}</h3>
-                  <p className="team-card__summary">{summary}</p>
-                  <div className="team-card__cred">
-                    {creds[0]}
+                <div className="team-duo-item__body">
+                  <div className="team-duo-item__meta-row">
+                    <span className="founder-editorial__role">{role}</span>
+                    <span className="team-duo-item__num">
+                      {String(idx + 2).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="team-duo-item__name">{member.name}</h3>
+                  <p className="team-duo-item__desc">{summary}</p>
+                  <div className="team-duo-item__creds">
+                    {creds.slice(0, 2).map((c) => (
+                      <span key={c}>— {c}</span>
+                    ))}
                   </div>
                 </div>
               </article>

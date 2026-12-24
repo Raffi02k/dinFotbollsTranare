@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { siteConfig } from '../content/siteContent';
 import { useLanguage } from '../context/LanguageContext';
+import { FlipText } from './FlipText';
 
 export const PillarsSection: React.FC = () => {
   const { t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   const cardImages: Record<string, string> = {
     development: siteConfig.images.pillarDevelopment,
@@ -13,53 +15,80 @@ export const PillarsSection: React.FC = () => {
     education: siteConfig.images.pillarEducation,
   };
 
+  const activeCard = t.pillars.cards[activeIndex] ?? t.pillars.cards[0];
+
   return (
-    <section className="section-light" id="pillars">
+    <section className="band-paper" id="pillars">
       <div className="container">
         <div className="editorial-header">
           <div>
-            <span className="eyebrow-light">{t.pillars.eyebrow}</span>
-            <h2 className="heading-light">{t.pillars.title}</h2>
+            <span className="eyebrow-mono eyebrow-mono--light">
+              {t.pillars.eyebrow}
+            </span>
+            <h2 className="display-h2">{t.pillars.title}</h2>
           </div>
           <p className="subtext-light">{t.pillars.subtitle}</p>
         </div>
 
-        <div className="pillars-grid">
-          {t.pillars.cards.map((card) => (
-            <Link key={card.id} to={card.path} className="pillar-card">
-              <div className="pillar-card__media">
-                <img
-                  src={cardImages[card.id]}
-                  alt={card.title}
-                  className="pillar-card__img"
-                  loading="lazy"
-                />
-              </div>
-              <div className="pillar-card__content">
-                <span className="pillar-card__tag">{card.tag}</span>
-                <h3 className="pillar-card__title">{card.title}</h3>
-                <p className="pillar-card__desc">{card.desc}</p>
-                <span className="pillar-card__cta">
-                  <span>{card.cta}</span>
-                  <ArrowRight size={15} />
-                </span>
-              </div>
+        <div className="pillars-editorial">
+          {/* Interactive Index List */}
+          <div className="pillar-list">
+            {t.pillars.cards.map((card, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <Link
+                  key={card.id}
+                  to={card.path}
+                  className={`pillar-row ${isActive ? 'is-active' : ''}`}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onFocus={() => setActiveIndex(idx)}
+                >
+                  <div className="pillar-row__index">
+                    {String(idx + 1).padStart(2, '0')}
+                  </div>
+                  <div>
+                    <h3 className="pillar-row__title">{card.title}</h3>
+                    <p className="pillar-row__sub">{card.desc}</p>
+                  </div>
+                  <ArrowRight size={18} className="pillar-row__arrow" aria-hidden="true" />
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Live Editorial Photography Preview Frame */}
+          <div className="pillar-preview">
+            <Link to={activeCard.path} className="pillar-preview__media">
+              <img
+                src={cardImages[activeCard.id]}
+                alt={activeCard.title}
+                className="pillar-preview__img"
+                loading="lazy"
+              />
             </Link>
-          ))}
+            <div className="pillar-preview__meta">
+              <span>{activeCard.tag}</span>
+              <Link to={activeCard.path} className="pillar-preview__cta">
+                <FlipText label={activeCard.cta} />
+                <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
+            <p className="pillar-preview__desc">{activeCard.desc}</p>
+          </div>
         </div>
 
         {/* Audience Quick-Path Strip */}
-        <div className="role-strip">
-          <span className="role-strip__label">{t.pillars.roleBarLabel}</span>
-          <div className="role-strip__pills">
+        <div className="role-bar-minimal">
+          <span className="role-bar-minimal__label">{t.pillars.roleBarLabel}</span>
+          <div className="role-bar-minimal__links">
             {t.pillars.roles.map((role) => (
               <Link
                 key={role.id}
                 to={`/contact?role=${role.id}`}
-                className="role-pill"
+                className="role-link-text"
               >
-                <span>{role.label}</span>
-                <ArrowRight size={13} />
+                <FlipText label={role.label} />
+                <ArrowRight size={13} aria-hidden="true" />
               </Link>
             ))}
           </div>

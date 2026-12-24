@@ -1,112 +1,120 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
 import { siteConfig } from '../content/siteContent';
 import { useLanguage } from '../context/LanguageContext';
 import { openCookieModal } from './CookieModal';
+import { FlipText } from './FlipText';
 
 export const Footer: React.FC = () => {
   const { locale, t } = useLanguage();
 
   return (
-    <footer className="footer">
+    <footer className="footer-gold">
+      <div className="grain-overlay" aria-hidden="true" />
+
       <div className="container">
-        <div className="footer__grid">
-          {/* Brand Column */}
-          <div className="footer__brand-block">
+        <div className="footer-gold__top">
+          {/* Single Brand Lockup with Hover State */}
+          <div>
             <Link
               to="/"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="footer__brand-link"
+              className="footer-gold__brand"
+              aria-label={t.nav.homeAria}
             >
-              <span className="header__mark header__mark--lg" aria-hidden="true">
+              <span className="header__mark" aria-hidden="true">
                 DFT
               </span>
-              <div>
-                <h3 className="footer__brand-title">DIN FOTBOLLSTRÄNARE</h3>
-                <span className="footer__brand-sub">{siteConfig.mantra}</span>
+              <div className="footer-gold__brand-meta">
+                <FlipText
+                  label="DIN FOTBOLLSTRÄNARE"
+                  className="footer-gold__brand-title"
+                />
+                <span className="eyebrow-mono eyebrow-mono--light">{siteConfig.mantra}</span>
               </div>
             </Link>
 
-            <p className="footer__desc">{t.footer.description}</p>
-            <p className="footer__motto">“{siteConfig.tikitakaMotto}”</p>
+            <p className="footer-gold__desc">{t.footer.description}</p>
+            <p className="eyebrow-mono eyebrow-mono--light">
+              “{siteConfig.tikitakaMotto}”
+            </p>
           </div>
 
           {/* Navigation Column */}
-          <div className="footer__col">
-            <h4>{t.footer.navTitle}</h4>
-            <ul className="footer__links">
+          <div>
+            <h4 className="footer-gold__col-title">{t.footer.navTitle}</h4>
+            <ul className="footer-gold__links">
               <li>
-                <Link to="/">{locale === 'sv' ? 'Startsida' : 'Home'}</Link>
+                <Link to="/">
+                  <FlipText label={locale === 'sv' ? 'Startsida' : 'Home'} />
+                </Link>
               </li>
               <li>
-                <Link to="/development">{t.nav.development}</Link>
+                <Link to="/development">
+                  <FlipText label={t.nav.development} />
+                </Link>
               </li>
               <li>
-                <Link to="/scouting">{t.nav.scouting}</Link>
+                <Link to="/scouting">
+                  <FlipText label={t.nav.scouting} />
+                </Link>
               </li>
               <li>
-                <Link to="/education">{t.nav.education}</Link>
+                <Link to="/education">
+                  <FlipText label={t.nav.education} />
+                </Link>
               </li>
               <li>
-                <Link to="/about">{t.nav.about}</Link>
+                <Link to="/about">
+                  <FlipText label={t.nav.about} />
+                </Link>
               </li>
               <li>
-                <Link to="/contact">{t.nav.contact}</Link>
+                <Link to="/contact">
+                  <FlipText label={t.nav.contact} />
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Contact Column */}
-          <div className="footer__col">
-            <h4>{t.footer.contactTitle}</h4>
-            <ul className="footer__links">
-              <li className="footer__contact-item">
-                <MapPin size={15} className="text-gold" />
+          {/* Direct Contact Column */}
+          <div>
+            <h4 className="footer-gold__col-title">{t.footer.contactTitle}</h4>
+            <ul className="footer-gold__links">
+              <li>
                 <span>{locale === 'sv' ? siteConfig.reachSv : siteConfig.reachEn}</span>
               </li>
-              <li className="footer__contact-item">
-                <Mail size={15} className="text-gold" />
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              <li>
+                <a href={`mailto:${siteConfig.email}`}>
+                  <FlipText label={siteConfig.email} />
+                </a>
               </li>
-              <li className="footer__contact-item">
-                <Phone size={15} className="text-gold" />
-                <a href={siteConfig.primaryPhoneHref}>{siteConfig.primaryPhone}</a>
+              <li>
+                <a href={siteConfig.primaryPhoneHref}>
+                  <FlipText label={siteConfig.primaryPhone} />
+                </a>
               </li>
-              <li className="footer__contact-item">
-                <Phone size={15} className="text-gold" />
-                <a href={siteConfig.secondaryPhoneHref}>{siteConfig.secondaryPhone}</a>
+              <li>
+                <a href={siteConfig.secondaryPhoneHref}>
+                  <FlipText label={siteConfig.secondaryPhone} />
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Partners Strip */}
-        <div className="footer__partners">
-          <span className="footer__partners-label">{t.footer.partnersLabel}</span>
-          <div className="footer__partners-list">
-            {siteConfig.partners.map((partner) => (
-              <span key={partner.name} className="footer__partner-item">
-                {partner.name}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Bottom Bar */}
-        <div className="footer__bottom">
+        {/* Bottom Legal & Cookie Bar */}
+        <div className="footer-gold__bottom">
           <div>
             © {new Date().getFullYear()} {t.footer.copyright}
           </div>
-          <div className="footer__bottom-right">
-            <button
-              type="button"
-              className="footer__cookie-btn"
-              onClick={openCookieModal}
-            >
-              {t.footer.cookiesBtn}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="footer-gold__cookie-btn"
+            onClick={openCookieModal}
+          >
+            <FlipText label={t.footer.cookiesBtn} />
+          </button>
         </div>
       </div>
     </footer>

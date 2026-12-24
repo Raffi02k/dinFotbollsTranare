@@ -28,55 +28,64 @@ export const EducationPage: React.FC = () => {
         ctaPath={content.hero.ctaPath}
       />
 
-      {/* Light Section: Coach & Club Education */}
-      <section className="section-light">
+      {/* Light Editorial Band: Coach & Club Education */}
+      <section className="band-light">
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-light">{content.clubSection.eyebrow}</span>
-              <h2 className="heading-light">{content.clubSection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--light">
+                {content.clubSection.eyebrow}
+              </span>
+              <h2 className="display-h2">{content.clubSection.title}</h2>
             </div>
             <p className="subtext-light">{content.clubSection.subtitle}</p>
           </div>
 
-          <div className="pedagogy-callout">
-            <h3 className="pedagogy-callout__title">
+          <div className="pedagogy-note">
+            <h3 className="pedagogy-note__title">
               {content.clubSection.pedagogyHighlightTitle}
             </h3>
-            <p className="pedagogy-callout__desc">
+            <p className="pedagogy-note__desc">
               {content.clubSection.pedagogyHighlightDesc}
             </p>
           </div>
 
-          <div className="cards-grid-2">
-            {content.clubSection.items.map((item) => (
-              <article key={item.title} className="info-card-light">
-                {item.tag && <span className="info-card-light__tag">{item.tag}</span>}
-                <h3 className="info-card-light__title">{item.title}</h3>
-                <p className="info-card-light__desc">{item.desc}</p>
+          <div className="spec-list">
+            {content.clubSection.items.map((item, idx) => (
+              <article key={item.title} className="spec-row">
+                <span className="spec-row__tag">
+                  {item.tag ?? String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="spec-row__title">{item.title}</h3>
+                <p className="spec-row__desc">{item.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Dark Section: Camps & Clinics */}
-      <section className="section-dark">
+      {/* Dark Charcoal Band: Camps & Clinics */}
+      <section className="band-dark">
+        <div className="grain-overlay" aria-hidden="true" />
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-dark">{content.campsSection.eyebrow}</span>
-              <h2 className="heading-dark">{content.campsSection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--dark">
+                {content.campsSection.eyebrow}
+              </span>
+              <h2 className="display-h2">{content.campsSection.title}</h2>
             </div>
             <p className="subtext-dark">{content.campsSection.subtitle}</p>
           </div>
 
-          <div className="cards-grid-2">
-            {content.campsSection.items.map((item) => (
-              <article key={item.title} className="info-card-dark">
-                {item.tag && <span className="info-card-dark__tag">{item.tag}</span>}
-                <h3 className="info-card-dark__title">{item.title}</h3>
-                <p className="info-card-dark__desc">{item.desc}</p>
+          <div className="spec-list spec-list--dark">
+            {content.campsSection.items.map((item, idx) => (
+              <article key={item.title} className="spec-row">
+                <span className="spec-row__tag">
+                  {item.tag ?? String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="spec-row__title">{item.title}</h3>
+                <p className="spec-row__desc">{item.desc}</p>
               </article>
             ))}
           </div>

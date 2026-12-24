@@ -4,6 +4,8 @@ import { ArrowRight, Globe2 } from 'lucide-react';
 import { PageMeta } from '../components/PageMeta';
 import { SubpageHero } from '../components/SubpageHero';
 import { ContactBanner } from '../components/ContactBanner';
+import { FlipText } from '../components/FlipText';
+import { FounderSpread } from '../components/FounderSpread';
 import { useLanguage } from '../context/LanguageContext';
 import { pagesTranslations } from '../i18n/pagesTranslations';
 import { siteConfig } from '../content/siteContent';
@@ -11,6 +13,7 @@ import { siteConfig } from '../content/siteContent';
 export const ScoutingPage: React.FC = () => {
   const { locale } = useLanguage();
   const content = pagesTranslations[locale].scouting;
+  const specialists = siteConfig.team.slice(1);
 
   return (
     <>
@@ -30,13 +33,15 @@ export const ScoutingPage: React.FC = () => {
         ctaPath={content.hero.ctaPath}
       />
 
-      {/* Light Section: International Scouting Services */}
-      <section className="section-light">
+      {/* Light Editorial Band: International Scouting Services */}
+      <section className="band-light">
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-light">{content.scoutingSection.eyebrow}</span>
-              <h2 className="heading-light">{content.scoutingSection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--light">
+                {content.scoutingSection.eyebrow}
+              </span>
+              <h2 className="display-h2">{content.scoutingSection.title}</h2>
             </div>
             <div>
               <p className="subtext-light">{content.scoutingSection.subtitle}</p>
@@ -47,75 +52,91 @@ export const ScoutingPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="cards-grid-2">
-            {content.scoutingSection.items.map((item) => (
-              <article key={item.title} className="info-card-light">
-                {item.tag && <span className="info-card-light__tag">{item.tag}</span>}
-                <h3 className="info-card-light__title">{item.title}</h3>
-                <p className="info-card-light__desc">{item.desc}</p>
+          <div className="spec-list">
+            {content.scoutingSection.items.map((item, idx) => (
+              <article key={item.title} className="spec-row">
+                <span className="spec-row__tag">
+                  {item.tag ?? String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="spec-row__title">{item.title}</h3>
+                <p className="spec-row__desc">{item.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Dark Section: 4-Step Player Pathway */}
-      <section className="section-dark">
+      {/* Dark Charcoal Band: 4-Step Player Pathway */}
+      <section className="band-dark">
+        <div className="grain-overlay" aria-hidden="true" />
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-dark">{content.pathwaySection.eyebrow}</span>
-              <h2 className="heading-dark">{content.pathwaySection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--dark">
+                {content.pathwaySection.eyebrow}
+              </span>
+              <h2 className="display-h2">{content.pathwaySection.title}</h2>
             </div>
             <p className="subtext-dark">{content.pathwaySection.subtitle}</p>
           </div>
 
-          <div className="pathway-grid">
+          <div className="spec-list spec-list--dark">
             {content.pathwaySection.steps.map((item) => (
-              <article key={item.step} className="method-step">
-                <span className="method-step__code">{item.step}</span>
-                <h3 className="method-step__title">{item.title}</h3>
-                <p className="method-step__desc">{item.desc}</p>
+              <article key={item.step} className="spec-row">
+                <span className="spec-row__tag">{item.step}</span>
+                <h3 className="spec-row__title">{item.title}</h3>
+                <p className="spec-row__desc">{item.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Light Tinted Section: Scouting Team Spotlight */}
-      <section className="section-tinted">
+      {/* Paper Band: Scouting Team Spotlight */}
+      <section className="band-paper">
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-light">{content.teamSpotlight.eyebrow}</span>
-              <h2 className="heading-light">{content.teamSpotlight.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--light">
+                {content.teamSpotlight.eyebrow}
+              </span>
+              <h2 className="display-h2">{content.teamSpotlight.title}</h2>
             </div>
-            <div className="team-header-right">
+            <div>
               <p className="subtext-light">{content.teamSpotlight.subtitle}</p>
-              <Link to="/about" className="editorial-inline-link">
-                <span>{content.teamSpotlight.ctaLabel}</span>
-                <ArrowRight size={15} />
-              </Link>
+              <div style={{ marginTop: '14px' }}>
+                <Link to="/about" className="role-link-text">
+                  <FlipText label={content.teamSpotlight.ctaLabel} />
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
 
-          <div className="team-grid">
-            {siteConfig.team.map((member) => (
-              <article key={member.id} className="team-card">
-                <div className="team-card__media">
+          <FounderSpread headingLevel="h3" />
+
+          <div className="team-duo-grid">
+            {specialists.map((member, idx) => (
+              <article key={member.id} className="team-duo-item">
+                <div className="team-duo-item__media">
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="team-card__img"
+                    className="team-duo-item__img"
                     loading="lazy"
                   />
                 </div>
-                <div className="team-card__body">
-                  <span className="team-card__role">
-                    {locale === 'sv' ? member.roleSv : member.roleEn}
-                  </span>
-                  <h3 className="team-card__name">{member.name}</h3>
-                  <p className="team-card__summary">
+                <div className="team-duo-item__body">
+                  <div className="team-duo-item__meta-row">
+                    <span className="founder-editorial__role">
+                      {locale === 'sv' ? member.roleSv : member.roleEn}
+                    </span>
+                    <span className="team-duo-item__num">
+                      {String(idx + 2).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="team-duo-item__name">{member.name}</h3>
+                  <p className="team-duo-item__desc">
                     {locale === 'sv' ? member.summarySv : member.summaryEn}
                   </p>
                 </div>

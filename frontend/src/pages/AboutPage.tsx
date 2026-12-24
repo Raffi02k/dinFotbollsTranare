@@ -1,9 +1,9 @@
-import React from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
 import { PageMeta } from '../components/PageMeta';
 import { SubpageHero } from '../components/SubpageHero';
 import { MethodologySection } from '../components/MethodologySection';
 import { ContactBanner } from '../components/ContactBanner';
+import { FounderSpread } from '../components/FounderSpread';
 import { useLanguage } from '../context/LanguageContext';
 import { pagesTranslations } from '../i18n/pagesTranslations';
 import { siteConfig } from '../content/siteContent';
@@ -11,6 +11,9 @@ import { siteConfig } from '../content/siteContent';
 export const AboutPage: React.FC = () => {
   const { locale } = useLanguage();
   const content = pagesTranslations[locale].about;
+  const [activeValueIdx, setActiveValueIdx] = useState<number>(0);
+  const activeValue =
+    content.valuesSection.values[activeValueIdx] ?? content.valuesSection.values[0];
 
   return (
     <>
@@ -31,93 +34,134 @@ export const AboutPage: React.FC = () => {
       />
 
       {/* Light Section: Founder Biography */}
-      <section className="section-light">
+      <section className="band-light">
         <div className="container">
-          <div className="founder-split">
-            <div className="founder-split__media">
-              <img
-                src={siteConfig.images.teamChrister}
-                alt="Christer Andersson"
-                className="founder-split__img"
-              />
-            </div>
-
-            <div className="founder-split__content">
-              <span className="eyebrow-light">{content.founderSection.eyebrow}</span>
-              <h2 className="heading-light">{content.founderSection.title}</h2>
-              <p className="founder-split__lead">{content.founderSection.lead}</p>
-              <p className="founder-split__body">{content.founderSection.body}</p>
-
-              <div className="founder-creds">
-                <span className="founder-creds__title">
-                  {content.founderSection.credentialsTitle}
-                </span>
-                <ul className="founder-creds__list">
-                  {content.founderSection.credentials.map((cred) => (
-                    <li key={cred}>
-                      <CheckCircle2 size={16} className="text-gold" />
-                      <span>{cred}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
+          <FounderSpread headingLevel="h2" showDossier={true} />
         </div>
       </section>
 
-      {/* Light Tinted Section: Full Team & Core Values */}
-      <section className="section-tinted">
+      {/* Paper Band: Specialists & Core Values */}
+      <section className="band-paper">
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-light">{content.teamSection.eyebrow}</span>
-              <h2 className="heading-light">{content.teamSection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--light">{content.teamSection.eyebrow}</span>
+              <h2 className="display-h2">{content.teamSection.title}</h2>
             </div>
             <p className="subtext-light">{content.teamSection.subtitle}</p>
           </div>
 
-          <div className="team-grid">
-            {siteConfig.team.map((member) => {
+          <div className="team-duo-grid">
+            {siteConfig.team.slice(1).map((member, idx) => {
               const role = locale === 'sv' ? member.roleSv : member.roleEn;
               const summary = locale === 'sv' ? member.summarySv : member.summaryEn;
               const creds = locale === 'sv' ? member.credentialsSv : member.credentialsEn;
 
               return (
-                <article key={member.id} className="team-card">
-                  <div className="team-card__media">
+                <article key={member.id} className="team-duo-item">
+                  <div className="team-duo-item__media">
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="team-card__img"
+                      className="team-duo-item__img"
                       loading="lazy"
                     />
                   </div>
-                  <div className="team-card__body">
-                    <span className="team-card__role">{role}</span>
-                    <h3 className="team-card__name">{member.name}</h3>
-                    <p className="team-card__summary">{summary}</p>
-                    <ul className="team-card__cred-list">
-                      {creds.map((c) => (
-                        <li key={c}>{c}</li>
+                  <div className="team-duo-item__body">
+                    <div className="team-duo-item__meta-row">
+                      <span className="founder-editorial__role">{role}</span>
+                      <span className="team-duo-item__num">
+                        {String(idx + 2).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3 className="team-duo-item__name">{member.name}</h3>
+                    <p className="team-duo-item__desc">{summary}</p>
+                    <div className="team-duo-item__creds">
+                      {creds.slice(0, 2).map((c) => (
+                        <span key={c}>— {c}</span>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 </article>
               );
             })}
           </div>
 
-          {/* 8 Core Identity Words */}
-          <div className="values-block">
-            <span className="eyebrow-light">{content.valuesSection.eyebrow}</span>
-            <h3 className="values-block__title">{content.valuesSection.title}</h3>
-            <div className="values-grid">
-              {content.valuesSection.values.map((val) => (
-                <div key={val} className="value-pill">
-                  {val}
+          {/* 8 Core Identity Words – Creative Football Studio Showcase */}
+          <div className="values-matrix">
+            <img
+              src={siteConfig.images.pillarScouting}
+              alt=""
+              className="values-matrix__bg"
+              aria-hidden="true"
+              loading="lazy"
+            />
+            <div className="values-matrix__scrim" aria-hidden="true" />
+            <div className="grain-overlay" aria-hidden="true" />
+
+            {/* Subtle tactical center-circle & pitch geometry watermark */}
+            <svg
+              className="values-matrix__pitch-svg"
+              viewBox="0 0 360 240"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="240" cy="120" r="88" stroke="currentColor" strokeWidth="1" />
+              <circle cx="240" cy="120" r="3.5" fill="currentColor" />
+              <line x1="240" y1="0" x2="240" y2="240" stroke="currentColor" strokeWidth="1" />
+              <rect x="16" y="16" width="328" height="208" stroke="currentColor" strokeWidth="1" />
+            </svg>
+
+            <div className="values-matrix__inner">
+              <div className="values-matrix__top">
+                <div className="values-matrix__header">
+                  <span className="eyebrow-mono eyebrow-mono--dark">
+                    {content.valuesSection.eyebrow}
+                  </span>
+                  <h3 className="values-matrix__title">{content.valuesSection.title}</h3>
                 </div>
-              ))}
+
+                <div className="values-matrix__spotlight">
+                  <div className="values-matrix__spotlight-meta">
+                    <span>
+                      {String(activeValueIdx + 1).padStart(2, '0')} / 08 • {activeValue.word}
+                    </span>
+                    <span>{siteConfig.mantra}</span>
+                  </div>
+                  <p className="values-matrix__spotlight-quote">“{activeValue.desc}”</p>
+                </div>
+              </div>
+
+              <div
+                className="values-matrix__grid"
+                role="tablist"
+                aria-label={content.valuesSection.title}
+              >
+                {content.valuesSection.values.map((item, idx) => {
+                  const isActive = activeValueIdx === idx;
+                  return (
+                    <button
+                      key={item.word}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`values-matrix__cell ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setActiveValueIdx(idx)}
+                      onMouseEnter={() => setActiveValueIdx(idx)}
+                      onFocus={() => setActiveValueIdx(idx)}
+                    >
+                      <span className="values-matrix__cell-top">
+                        <span className="values-matrix__num">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="values-matrix__bar" aria-hidden="true" />
+                      </span>
+                      <span className="values-matrix__word">{item.word}</span>
+                      <span className="values-matrix__desc">{item.desc}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -126,47 +170,78 @@ export const AboutPage: React.FC = () => {
       {/* Reused Methodology Section (Dark) */}
       <MethodologySection />
 
-      {/* Light Section: Official Partners & Upcoming Media */}
-      <section className="section-light">
+      {/* Light Editorial Band: Official Partners & Upcoming Media */}
+      <section className="band-light" id="partners">
         <div className="container">
           <div className="editorial-header">
             <div>
-              <span className="eyebrow-light">{content.partnersMediaSection.eyebrow}</span>
-              <h2 className="heading-light">{content.partnersMediaSection.title}</h2>
+              <span className="eyebrow-mono eyebrow-mono--light">{content.partnersMediaSection.eyebrow}</span>
+              <h2 className="display-h2">{content.partnersMediaSection.title}</h2>
             </div>
             <p className="subtext-light">{content.partnersMediaSection.subtitle}</p>
           </div>
 
-          <div className="partners-detail-grid">
-            {siteConfig.partners.map((partner) => (
-              <div key={partner.name} className="partner-detail-card">
-                <h3 className="partner-detail-card__name">{partner.name}</h3>
-                <p className="partner-detail-card__role">
-                  {locale === 'sv' ? partner.roleSv : partner.roleEn}
-                </p>
-              </div>
+          <div className="partners-showcase">
+            {siteConfig.partners.map((partner, idx) => (
+              <article key={partner.name} className="partner-card">
+                <div className="partner-card__media">
+                  <img
+                    src={partner.image}
+                    alt={partner.name}
+                    className="partner-card__img"
+                    loading="lazy"
+                  />
+                  <div className="partner-card__scrim" aria-hidden="true" />
+                  <div className="partner-card__top-meta">
+                    <span className="partner-card__num">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="partner-card__cat">
+                      {locale === 'sv' ? partner.categorySv : partner.categoryEn}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="partner-card__body">
+                  <h3 className="partner-card__name">{partner.name}</h3>
+                  <span className="partner-card__role">
+                    {locale === 'sv' ? partner.roleSv : partner.roleEn}
+                  </span>
+                  <p className="partner-card__desc">
+                    {locale === 'sv' ? partner.descSv : partner.descEn}
+                  </p>
+                </div>
+              </article>
             ))}
           </div>
 
-          <div className="partners-extra-row">
-            <span className="partners-extra-row__label">
+          <div className="partners-ecosystem">
+            <span className="eyebrow-mono eyebrow-mono--light">
               {content.partnersMediaSection.extraCollaborationsLabel}
             </span>
-            <div className="partners-extra-row__items">
-              {content.partnersMediaSection.extraCollaborations.map((item) => (
-                <span key={item} className="partners-extra-chip">
-                  {item}
-                </span>
-              ))}
+            <div className="partners-ecosystem__grid">
+              {content.partnersMediaSection.extraCollaborations.map((item, idx) => {
+                const tagsSv = ['KLUBBUPPDRAG', 'PROFILSHOP', 'VIDEOANALYS'];
+                const tagsEn = ['CLUB ASSIGNMENT', 'MERCH STORE', 'VIDEO PLATFORM'];
+                const tag = (locale === 'sv' ? tagsSv : tagsEn)[idx] ?? `0${idx + 1}`;
+                return (
+                  <div key={item} className="partners-ecosystem__cell">
+                    <span className="partners-ecosystem__tag">
+                      0{idx + 1} • {tag}
+                    </span>
+                    <span className="partners-ecosystem__val">{item}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
-          <div className="media-preview-box">
-            <span className="eyebrow-dark">{content.partnersMediaSection.mediaEyebrow}</span>
-            <h3 className="media-preview-box__title">
+          <div className="pedagogy-note" style={{ marginTop: '40px', marginBottom: 0 }}>
+            <span className="eyebrow-mono eyebrow-mono--light">{content.partnersMediaSection.mediaEyebrow}</span>
+            <h3 className="pedagogy-note__title">
               {content.partnersMediaSection.mediaTitle}
             </h3>
-            <p className="media-preview-box__desc">
+            <p className="pedagogy-note__desc">
               {content.partnersMediaSection.mediaDesc}
             </p>
           </div>

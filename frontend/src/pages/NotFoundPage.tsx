@@ -17,8 +17,9 @@ export const NotFoundPage: React.FC = () => {
       />
 
       <section className="not-found-section">
+        <div className="grain-overlay" aria-hidden="true" />
         <div className="container not-found-section__inner">
-          <span className="eyebrow-text">{t.notFound.badge}</span>
+          <span className="eyebrow-mono eyebrow-mono--dark">{t.notFound.badge}</span>
           <div className="not-found-section__code">404</div>
           <h1 className="not-found-section__title">{t.notFound.title}</h1>
           <p className="not-found-section__desc">{t.notFound.desc}</p>

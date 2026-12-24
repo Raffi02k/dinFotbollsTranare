@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageMeta } from '../components/PageMeta';
 import { HeroSection } from '../components/HeroSection';
-import { TrustBar } from '../components/TrustBar';
+import { ManifestoSection } from '../components/ManifestoSection';
 import { PillarsSection } from '../components/PillarsSection';
 import { MethodologySection } from '../components/MethodologySection';
 import { TeamSection } from '../components/TeamSection';
@@ -20,7 +20,7 @@ export const HomePage: React.FC = () => {
       />
 
       <HeroSection />
-      <TrustBar />
+      <ManifestoSection />
       <PillarsSection />
       <MethodologySection />
       <TeamSection />

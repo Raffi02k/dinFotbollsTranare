@@ -35,8 +35,13 @@ export interface SiteConfig {
   whatsappUrl: string;
   partners: Array<{
     name: string;
+    categorySv: string;
+    categoryEn: string;
     roleSv: string;
     roleEn: string;
+    descSv: string;
+    descEn: string;
+    image: string;
   }>;
   images: {
     // Swap to '/images/hero-pitch.jpg' for production
@@ -59,6 +64,10 @@ export interface SiteConfig {
     teamJessica: string;
     // Swap to '/images/team-jorgen.jpg'
     teamJorgen: string;
+    // Per-format photography on /development ("Träningsformer")
+    trainingFormats: [string, string, string, string, string, string];
+    // Per-step imagery on MethodologySection ("SEE -> THINK -> ACT -> reTHINK -> LEARN")
+    methodologySteps: [string, string, string, string, string];
   };
   team: TeamMember[];
 }
@@ -82,23 +91,47 @@ export const siteConfig: SiteConfig = {
   partners: [
     {
       name: 'TikiTaka Football Development',
+      categorySv: 'METODIK & COACHING',
+      categoryEn: 'METHODOLOGY & COACHING',
       roleSv: 'Internationell metodik & Head Instructor',
       roleEn: 'International methodology & Head Instructor',
+      descSv: 'Internationell fotbollsfilosofi och elitnätverk där Christer leder som Head Instructor.',
+      descEn: 'International football methodology where Christer leads coaching instruction as Head Instructor.',
+      image:
+        'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1000&q=85',
     },
     {
       name: 'XRUN',
+      categorySv: 'DATA & PRESTATION',
+      categoryEn: 'DATA & PERFORMANCE',
       roleSv: 'Datadriven prestationsanalys',
       roleEn: 'Data-driven performance analytics',
+      descSv: 'Fysiska testdata och kartläggning som skapar mätbar progression i spelarens utveckling.',
+      descEn: 'Objective performance metrics and profiling anchoring each player’s seasonal growth.',
+      image:
+        'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85',
     },
     {
       name: 'Kappa Team Sverige',
+      categorySv: 'KLÄDPARTNER • 3-ÅRSAVTAL',
+      categoryEn: 'APPAREL PARTNER • 3-YEAR DEAL',
       roleSv: 'Officiell klädpartner',
       roleEn: 'Official apparel partner',
+      descSv: 'Enhetlig, professionell teamwear och profilutrustning för spelare, tränare och camper.',
+      descEn: 'Consistent, high-standard teamwear and identity gear across training and camps.',
+      image:
+        'https://images.unsplash.com/photo-1624280157150-4d1ed8632989?auto=format&fit=crop&w=1000&q=85',
     },
     {
       name: 'ONEGRIP',
+      categorySv: 'SPECIALISTUTRUSTNING',
+      categoryEn: 'SPECIALIST GEAR',
       roleSv: 'Utrustning & målvaktshandskar',
       roleEn: 'Equipment & goalkeeper gloves',
+      descSv: 'Topputrustning och greppsäkra handskar anpassade för målvaktssatsningar i elitmiljö.',
+      descEn: 'High-grip gloves and specialist gear engineered for dedicated goalkeeper coaching.',
+      image:
+        'https://images.unsplash.com/photo-1518905332052-b6cfda20ee45?auto=format&fit=crop&w=1000&q=85',
     },
   ],
 
@@ -121,7 +154,22 @@ export const siteConfig: SiteConfig = {
     teamJessica:
       'https://images.unsplash.com/photo-1527950510183-9112f2b9c5e5?auto=format&fit=crop&w=900&q=85',
     teamJorgen:
-      'https://images.unsplash.com/photo-1546608235-3310a2494cdf?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=900&q=85',
+    trainingFormats: [
+      'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1624280157150-4d1ed8632989?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1518905332052-b6cfda20ee45?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80',
+    ],
+    methodologySteps: [
+      'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1624280157150-4d1ed8632989?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1000&q=85',
+      'https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=1000&q=85',
+    ],
   },
 
   team: [
@@ -184,7 +232,7 @@ export const siteConfig: SiteConfig = {
         'Club & academy partnerships',
       ],
       image:
-        'https://images.unsplash.com/photo-1546608235-3310a2494cdf?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=900&q=85',
     },
   ],
 };

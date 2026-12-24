@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { FlipText } from './FlipText';
 
 export const Header: React.FC = () => {
   const { locale, setLocale, t } = useLanguage();
@@ -76,17 +77,15 @@ export const Header: React.FC = () => {
         }`}
       >
         <div className="container header__inner">
-          {/* Brand Mark */}
+          {/* Brand Mark with Editorial Flip Hover */}
           <Link to="/" className="header__brand" aria-label={t.nav.homeAria}>
             <span className="header__mark" aria-hidden="true">
               DFT
             </span>
-            <div className="header__brand-text">
-              <span className="header__brand-title">DIN FOTBOLLSTRÄNARE</span>
-            </div>
+            <FlipText label="DIN FOTBOLLSTRÄNARE" className="header__brand-title" />
           </Link>
 
-          {/* Clean 4-item Desktop Nav */}
+          {/* Clean 4-item Desktop Nav with Editorial Flip */}
           <nav className="header__nav" aria-label="Huvudnavigation">
             {navLinks.map((item) => {
               const isActive = location.pathname === item.path;
@@ -96,7 +95,7 @@ export const Header: React.FC = () => {
                   to={item.path}
                   className={`header__nav-link ${isActive ? 'is-active' : ''}`}
                 >
-                  {item.label}
+                  <FlipText label={item.label} />
                 </Link>
               );
             })}
@@ -127,7 +126,7 @@ export const Header: React.FC = () => {
             </div>
 
             <Link to="/contact" className="btn-pill-nav header__cta-btn">
-              {t.nav.cta}
+              <span>{t.nav.cta}</span>
             </Link>
 
             <button

@@ -120,8 +120,16 @@ export interface PagesTranslation {
       title: string;
       lead: string;
       body: string;
+      highlights: Array<{
+        value: string;
+        label: string;
+      }>;
       credentialsTitle: string;
-      credentials: string[];
+      credentials: Array<{
+        tag: string;
+        title: string;
+        detail: string;
+      }>;
     };
     teamSection: {
       eyebrow: string;
@@ -131,7 +139,10 @@ export interface PagesTranslation {
     valuesSection: {
       eyebrow: string;
       title: string;
-      values: string[];
+      values: Array<{
+        word: string;
+        desc: string;
+      }>;
     };
     partnersMediaSection: {
       eyebrow: string;
@@ -489,14 +500,39 @@ export const pagesTranslations: Record<Locale, PagesTranslation> = {
         eyebrow: 'GRUNDARE & HEAD PERFORMANCE COACH',
         title: 'Christer Andersson',
         lead: '26 år som rektor inom samtliga skolformer möter internationell elitfotboll.',
-        body: 'Christer har arbetat som rektor i förskola, grundskola, gymnasium, VUX och YH samt med ledarskap, HR och gruppdynamik under varumärket PEOPLE Personal Passion Performance. Det gör att träningen alltid utgår från hur individen lär sig, tar emot feedback och växer i en prestationsmiljö.',
+        body: 'Med bakgrund från förskola till YH samt ledarskap och HR under varumärket PEOPLE Personal Passion Performance utgår varje pass från hur människan lär sig, tar emot feedback och växer i en prestationsmiljö.',
+        highlights: [
+          { value: '26+ ÅR', label: 'Rektor & pedagogiskt ledarskap' },
+          { value: 'TIKITAKA', label: 'Head Instructor (höst 2025)' },
+          { value: 'IPSO', label: 'Internationell scout i Afrika & Europa' },
+        ],
         credentialsTitle: 'FORMELL KOMPETENS & UPPDRAG',
         credentials: [
-          'Head Instructor på TikiTaka Football Development (utnämnd hösten 2025, efterträdde Tommy Johansson)',
-          'IPSO-certifierad internationell scout (uppdrag i bl.a. Nigeria – Lagos & Abuja – samt Kamerun)',
-          'Licensierad SvFF-tränare och Coerver Coach',
-          'Utbildad inom elitfys via Hermelinen Elit Fys TEAM',
-          'Baserad i Göteborg / Västra Götaland med uppdrag i bl.a. Luleå, Helsingborg, Malmö och Umeå',
+          {
+            tag: '01 • PEDAGOGIK',
+            title: 'Rektor & Ledare (PEOPLE)',
+            detail: '26 års erfarenhet från förskola, grundskola, gymnasium, VUX, YH samt HR och gruppdynamik.',
+          },
+          {
+            tag: '02 • TIKITAKA',
+            title: 'Head Instructor',
+            detail: 'Utnämnd hösten 2025 (efterträdde Tommy Johansson) på TikiTaka Football Development.',
+          },
+          {
+            tag: '03 • SCOUTING',
+            title: 'IPSO Internationell Scout',
+            detail: 'Certifierad internationell scout med skarpa uppdrag i bl.a. Nigeria (Lagos & Abuja) och Kamerun.',
+          },
+          {
+            tag: '04 • LICENSER & FYS',
+            title: 'SvFF, Coerver & Elitfys',
+            detail: 'Licensierad SvFF-tränare och Coerver Coach, utbildad inom elitfys via Hermelinen Elit Fys TEAM.',
+          },
+          {
+            tag: '05 • RÄCKVIDD',
+            title: 'Göteborg & Hela Sverige',
+            detail: 'Utgår från Göteborg / Västra Götaland med uppdrag i bl.a. Luleå, Umeå, Helsingborg och Malmö.',
+          },
         ],
       },
       teamSection: {
@@ -509,14 +545,38 @@ export const pagesTranslations: Record<Locale, PagesTranslation> = {
         eyebrow: 'VÄRDEGRUND',
         title: 'Åtta ord som styr varje beslut',
         values: [
-          'Excellence',
-          'Passion',
-          'Development',
-          'Innovation',
-          'Intelligence',
-          'Performance',
-          'Integrity',
-          'Opportunity',
+          {
+            word: 'Excellence',
+            desc: 'Kvalitet i varje detalj – från första touch till scoutingrapport.',
+          },
+          {
+            word: 'Passion',
+            desc: 'Äkta spelglädje som driver daglig utveckling på och utanför plan.',
+          },
+          {
+            word: 'Development',
+            desc: 'Långsiktig progression framför snabba lösningar – ett steg varje dag.',
+          },
+          {
+            word: 'Innovation',
+            desc: 'Modern metodik där scanning, XRUN-data och videoanalys samspelar.',
+          },
+          {
+            word: 'Intelligence',
+            desc: 'Spelförståelse, scanning och smarta beslut i högt matchtempo.',
+          },
+          {
+            word: 'Performance',
+            desc: 'Mätbart matchlyft genom teknik, taktik, fysik och mental styrka.',
+          },
+          {
+            word: 'Integrity',
+            desc: 'Pedagogisk trygghet och ärlighet – alltid människan före spelaren.',
+          },
+          {
+            word: 'Opportunity',
+            desc: 'Konkreta vägar vidare via scouting, nätverk och Player Pathway.',
+          },
         ],
       },
       partnersMediaSection: {
@@ -939,14 +999,39 @@ export const pagesTranslations: Record<Locale, PagesTranslation> = {
         eyebrow: 'FOUNDER & HEAD PERFORMANCE COACH',
         title: 'Christer Andersson',
         lead: '26 years as a school principal combined with international elite football.',
-        body: 'Christer has served for 26 years as a principal across preschool, primary, upper secondary, adult and vocational education alongside leadership, HR and group dynamics through PEOPLE Personal Passion Performance. Every session begins with how people learn, process feedback and thrive.',
+        body: 'With leadership spanning every educational stage alongside HR and group dynamics under PEOPLE Personal Passion Performance, every session starts from how the human learns, processes feedback and grows under pressure.',
+        highlights: [
+          { value: '26+ YRS', label: 'Principal & educational leadership' },
+          { value: 'TIKITAKA', label: 'Head Instructor (autumn 2025)' },
+          { value: 'IPSO', label: 'International scout in Africa & Europe' },
+        ],
         credentialsTitle: 'CREDENTIALS & ASSIGNMENTS',
         credentials: [
-          'Head Instructor at TikiTaka Football Development (appointed autumn 2025, succeeding Tommy Johansson)',
-          'IPSO Certified International Scout (assignments incl. Nigeria – Lagos & Abuja – and Cameroon)',
-          'SvFF Licensed Coach & Coerver Coach',
-          'Trained in elite conditioning via Hermelinen Elit Fys TEAM',
-          'Based in Gothenburg / Västra Götaland with assignments across Sweden (Luleå, Helsingborg, Malmö, Umeå) & abroad',
+          {
+            tag: '01 • PEDAGOGY',
+            title: 'Principal & Leader (PEOPLE)',
+            detail: '26 years across preschool, primary, upper secondary, adult and vocational education plus HR & group dynamics.',
+          },
+          {
+            tag: '02 • TIKITAKA',
+            title: 'Head Instructor',
+            detail: 'Appointed autumn 2025 (succeeding Tommy Johansson) at TikiTaka Football Development.',
+          },
+          {
+            tag: '03 • SCOUTING',
+            title: 'IPSO International Scout',
+            detail: 'Certified international scout with assignments across Nigeria (Lagos & Abuja) and Cameroon.',
+          },
+          {
+            tag: '04 • LICENSES & S&C',
+            title: 'SvFF, Coerver & Elite Conditioning',
+            detail: 'SvFF Licensed Coach, Coerver Coach and trained in elite physical performance via Hermelinen Elit Fys TEAM.',
+          },
+          {
+            tag: '05 • REACH',
+            title: 'Gothenburg & Nationwide',
+            detail: 'Based in Gothenburg / Västra Götaland with assignments in Luleå, Umeå, Helsingborg, Malmö and abroad.',
+          },
         ],
       },
       teamSection: {
@@ -959,14 +1044,38 @@ export const pagesTranslations: Record<Locale, PagesTranslation> = {
         eyebrow: 'CORE IDENTITY',
         title: 'Eight values guiding every session',
         values: [
-          'Excellence',
-          'Passion',
-          'Development',
-          'Innovation',
-          'Intelligence',
-          'Performance',
-          'Integrity',
-          'Opportunity',
+          {
+            word: 'Excellence',
+            desc: 'Quality in every detail – from first touch to scouting report.',
+          },
+          {
+            word: 'Passion',
+            desc: 'Genuine love for football driving daily habits on every pitch.',
+          },
+          {
+            word: 'Development',
+            desc: 'Long-term growth ahead of shortcuts – one day better.',
+          },
+          {
+            word: 'Innovation',
+            desc: 'Modern pedagogy pairing scanning with XRUN data and video.',
+          },
+          {
+            word: 'Intelligence',
+            desc: 'Game awareness, scanning and smart decisions under match tempo.',
+          },
+          {
+            word: 'Performance',
+            desc: 'Measurable match transfer across technique, tactics and mind.',
+          },
+          {
+            word: 'Integrity',
+            desc: 'Pedagogical trust and honesty – the human before the athlete.',
+          },
+          {
+            word: 'Opportunity',
+            desc: 'Clear pathways forward via scouting, clubs and Player Pathway.',
+          },
         ],
       },
       partnersMediaSection: {

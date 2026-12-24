@@ -49,6 +49,12 @@ export interface TranslationContent {
       label: string;
     }>;
   };
+  manifesto: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    caption: string;
+  };
   pillars: {
     eyebrow: string;
     title: string;
@@ -183,6 +189,13 @@ export const translations: Record<Locale, TranslationContent> = {
         { value: 'IPSO', label: 'Internationell Scout' },
         { value: 'SVFF & COERVER', label: 'Licensierad tränare' },
       ],
+    },
+    manifesto: {
+      eyebrow: 'PEDAGOGIK • ELITFOTBOLL • GÖTEBORG',
+      title: 'Vi utvecklar människan innan vi formar spelaren.',
+      lead:
+        'Med 26 års bakgrund som rektor och ledare förenar Christer Andersson pedagogisk trygghet med internationell elitmetodik inom TikiTaka och IPSO Scouting.',
+      caption: 'Utbildning möter matchverklighet – från Göteborg till internationella akademier.',
     },
     pillars: {
       eyebrow: 'TRE PELARE • EN PLATTFORM',
@@ -413,6 +426,13 @@ export const translations: Record<Locale, TranslationContent> = {
         { value: 'IPSO', label: 'International Scout' },
         { value: 'SVFF & COERVER', label: 'Licensed Coach' },
       ],
+    },
+    manifesto: {
+      eyebrow: 'PEDAGOGY • ELITE FOOTBALL • GOTHENBURG',
+      title: 'We develop the human before we shape the player.',
+      lead:
+        'Backed by 26 years as a school principal and leader, Christer Andersson merges pedagogical clarity with international methodology across TikiTaka and IPSO Scouting.',
+      caption: 'Pedagogy meets match reality — from Gothenburg to international academies.',
     },
     pillars: {
       eyebrow: 'THREE PILLARS • ONE PLATFORM',
