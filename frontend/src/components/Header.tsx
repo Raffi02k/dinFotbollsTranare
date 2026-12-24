@@ -114,7 +114,7 @@ export const Header: React.FC = () => {
                 onClick={() => setLocale('sv')}
                 aria-pressed={locale === 'sv'}
               >
-                SV
+                <FlipText label="SV" />
               </button>
               <span className="lang-switch__sep" aria-hidden="true">
                 |
@@ -125,7 +125,7 @@ export const Header: React.FC = () => {
                 onClick={() => setLocale('en')}
                 aria-pressed={locale === 'en'}
               >
-                EN
+                <FlipText label="EN" />
               </button>
             </div>
 

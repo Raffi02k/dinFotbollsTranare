@@ -156,7 +156,7 @@ export const siteConfig: SiteConfig = {
     teamJessica:
       'https://images.unsplash.com/photo-1527950510183-9112f2b9c5e5?auto=format&fit=crop&w=900&q=85',
     teamJorgen:
-      'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1715277559756-2c667f3ec983?auto=format&fit=crop&w=900&q=85',
     trainingFormats: [
       'https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1624280157150-4d1ed8632989?auto=format&fit=crop&w=900&q=80',
@@ -234,7 +234,7 @@ export const siteConfig: SiteConfig = {
         'Club & academy partnerships',
       ],
       image:
-        'https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=900&q=85',
+        'https://images.unsplash.com/photo-1715277559756-2c667f3ec983?auto=format&fit=crop&w=900&q=85',
     },
   ],
 };

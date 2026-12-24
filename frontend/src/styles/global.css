@@ -339,23 +339,54 @@ button {
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 6px 10px;
-  border-radius: 4px;
+  padding: 4px 6px;
+  border-radius: 5px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(11, 11, 13, 0.45);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.lang-switch:hover {
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .lang-switch__btn {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.64);
   font-size: 11px;
   font-weight: 600;
+  padding: 3px 6px;
+  border-radius: 3px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.22s var(--ease-editorial);
+}
+
+.lang-switch__btn:hover {
+  color: var(--dft-white);
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
 
 .lang-switch__btn.is-active {
   color: var(--dft-gold);
+  background-color: rgba(201, 163, 78, 0.14);
+}
+
+.lang-switch__btn.is-active:hover {
+  color: var(--dft-gold-light);
+  background-color: rgba(201, 163, 78, 0.22);
+}
+
+.lang-switch__btn .flip-link__face--hover {
+  color: var(--dft-white);
+}
+
+.lang-switch__btn.is-active .flip-link__face--hover {
+  color: var(--dft-gold-light);
 }
 
 .lang-switch__sep {
