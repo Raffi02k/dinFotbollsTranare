@@ -113,27 +113,45 @@ export const Footer: React.FC = () => {
           <div>
             © {new Date().getFullYear()} {t.footer.copyright}
           </div>
-          <nav
-            className="footer-gold__legal-links"
-            aria-label={locale === 'sv' ? 'Juridik & FAQ' : 'Legal & FAQ'}
-          >
-            <Link to="/integritet">
-              <FlipText label={t.footer.privacyLink} />
-            </Link>
-            <Link to="/tillganglighet">
-              <FlipText label={t.footer.accessibilityLink} />
-            </Link>
-            <button
-              type="button"
-              className="footer-gold__cookie-btn"
-              onClick={openCookieModal}
+          <div className="footer-gold__bottom-right">
+            <nav
+              className="footer-gold__legal-links"
+              aria-label={locale === 'sv' ? 'Juridik & FAQ' : 'Legal & FAQ'}
             >
-              <FlipText label={t.footer.cookiesBtn} />
-            </button>
-            <Link to="/faq">
-              <FlipText label={t.footer.faqLink} />
-            </Link>
-          </nav>
+              <Link to="/integritet">
+                <FlipText label={t.footer.privacyLink} />
+              </Link>
+              <Link to="/tillganglighet">
+                <FlipText label={t.footer.accessibilityLink} />
+              </Link>
+              <button
+                type="button"
+                className="footer-gold__cookie-btn"
+                onClick={openCookieModal}
+              >
+                <FlipText label={t.footer.cookiesBtn} />
+              </button>
+              <Link to="/faq">
+                <FlipText label={t.footer.faqLink} />
+              </Link>
+            </nav>
+
+            <a
+              href="https://mediamagnet.se"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-gold__mm-link"
+              title={`${t.footer.builtBy} MediaMagnet`}
+            >
+              <span>{t.footer.builtBy}</span>
+              <img
+                src="/images/mediamagnet-logo.png"
+                alt="MediaMagnet"
+                className="footer-gold__mm-logo"
+                loading="lazy"
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
