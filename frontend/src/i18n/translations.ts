@@ -102,7 +102,10 @@ export interface TranslationContent {
     servicesTitle: string;
     contactTitle: string;
     partnersLabel: string;
+    privacyLink: string;
+    accessibilityLink: string;
     cookiesBtn: string;
+    faqLink: string;
     copyright: string;
     builtBy: string;
   };
@@ -296,7 +299,10 @@ export const translations: Record<Locale, TranslationContent> = {
       servicesTitle: 'VERKSAMHETSOMRÅDEN',
       contactTitle: 'KONTAKT',
       partnersLabel: 'OFFICIELLA PARTNERS:',
+      privacyLink: 'Integritet & GDPR',
+      accessibilityLink: 'Tillgänglighet',
       cookiesBtn: 'Cookie-inställningar',
+      faqLink: 'FAQ',
       copyright: 'Din Fotbollstränare (DFT). Alla rättigheter förbehållna.',
       builtBy: 'Byggd av',
     },
@@ -533,7 +539,10 @@ export const translations: Record<Locale, TranslationContent> = {
       servicesTitle: 'CORE AREAS',
       contactTitle: 'CONTACT',
       partnersLabel: 'OFFICIAL PARTNERS:',
+      privacyLink: 'Privacy & GDPR',
+      accessibilityLink: 'Accessibility',
       cookiesBtn: 'Cookie settings',
+      faqLink: 'FAQ',
       copyright: 'Din Fotbollstränare (DFT). All rights reserved.',
       builtBy: 'Built by',
     },

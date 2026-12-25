@@ -14,13 +14,16 @@ if (!fs.existsSync(indexPath)) {
 
 const indexHtml = fs.readFileSync(indexPath, 'utf-8');
 
-// Locked multi-page routes for DFT
+// Locked multi-page & legal routes for DFT
 const coreRoutes = [
   'development',
   'scouting',
   'education',
   'about',
   'contact',
+  'integritet',
+  'tillganglighet',
+  'faq',
   '404',
 ];
 

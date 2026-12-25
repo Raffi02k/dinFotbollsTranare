@@ -108,18 +108,32 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Legal & Cookie Bar */}
+        {/* Bottom Legal & FAQ Bar */}
         <div className="footer-gold__bottom">
           <div>
             © {new Date().getFullYear()} {t.footer.copyright}
           </div>
-          <button
-            type="button"
-            className="footer-gold__cookie-btn"
-            onClick={openCookieModal}
+          <nav
+            className="footer-gold__legal-links"
+            aria-label={locale === 'sv' ? 'Juridik & FAQ' : 'Legal & FAQ'}
           >
-            <FlipText label={t.footer.cookiesBtn} />
-          </button>
+            <Link to="/integritet">
+              <FlipText label={t.footer.privacyLink} />
+            </Link>
+            <Link to="/tillganglighet">
+              <FlipText label={t.footer.accessibilityLink} />
+            </Link>
+            <button
+              type="button"
+              className="footer-gold__cookie-btn"
+              onClick={openCookieModal}
+            >
+              <FlipText label={t.footer.cookiesBtn} />
+            </button>
+            <Link to="/faq">
+              <FlipText label={t.footer.faqLink} />
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

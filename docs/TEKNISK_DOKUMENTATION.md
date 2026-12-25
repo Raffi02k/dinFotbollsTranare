@@ -122,6 +122,9 @@ npm run preview
 | `/education` | `EducationPage.tsx` | Football Education & Camps (pedagogik, tränarutbildning, föreningar & specialistcamper) |
 | `/about` | `AboutPage.tsx` | Om DFT (Christer Anderssons dossier, Jessica & Jörgen, värdegrundsmatris, partners & podcast) |
 | `/contact` | `ContactPage.tsx` | Målgruppsanpassat boknings- & intresseformulär (`?role=` & `?topic=`) |
+| `/integritet` | `PrivacyPage.tsx` | Integritetspolicy, GDPR & vårdnadshavares samtycke (`SV / EN`) |
+| `/tillganglighet` | `AccessibilityPage.tsx` | Digital tillgänglighetsredogörelse enligt WCAG 2.1 AA (`SV / EN`) |
+| `/faq` | `FaqPage.tsx` | Vanliga frågor om träning, paket, metodik, scouting & föreningar (`SV / EN`) |
 | `/404` | `NotFoundPage.tsx` | Anpassad 404-sida |
 
 ---
